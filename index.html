@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Spa Canino – Estética y Cuidado Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --pink:        #e8437a;
+      --pink-dark:   #c22d5f;
+      --pink-light:  #f9c6d8;
+      --pink-pale:   #fff5f8;
+      --brown:       #3d1f14;
+      --text-gray:   #5a4a42;
+      --cream:       #fdf6f0;
+      --white:       #ffffff;
+      --wa-green:    #25d366;
+      --shadow:      0 10px 40px rgba(232,67,122,.15);
+      --radius:      24px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--brown);
+      line-height: 1.6;
+    }
+
+    /* ─── NAVEGACIÓN ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 30px rgba(0,0,0,.03);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.8rem 1rem;
+    }
+
+    @media (min-width: 769px) {
+      nav { flex-direction: row; justify-content: space-between; height: 80px; padding: 0 4rem; }
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      text-decoration: none;
+    }
+
+    .nav-logo .spa { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--brown); letter-spacing: 1px; }
+    .nav-logo .canino { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--pink); font-weight: 900; }
+
+    .nav-links { display: flex; gap: 0.2rem; margin-top: 10px; }
+    @media (min-width: 769px) { .nav-links { margin-top: 0; gap: 0.5rem; } }
+
+    .nav-links a {
+      font-size: .75rem;
+      font-weight: 800;
+      text-decoration: none;
+      color: var(--brown);
+      padding: .6rem .8rem;
+      border-radius: 50px;
+      transition: 0.3s;
+    }
+    
+    .nav-links a.active, .nav-links a:hover { background: var(--pink-light); color: var(--pink); }
+
+    /* ─── BOTÓN WHATSAPP FLOTANTE ─── */
+    .wa-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      z-index: 999;
+    }
+    .wa-btn {
+      width: 60px; height: 60px;
+      background: var(--wa-green);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 25px rgba(37,211,102,.4);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .wa-btn:hover { transform: scale(1.1); }
+    .wa-btn svg { width: 32px; height: 32px; fill: #fff; }
+
+    /* ─── SECCIÓN HERO ─── */
+    #inicio {
+      padding: 3rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      background: radial-gradient(circle at top right, #fff0f5, var(--cream));
+    }
+
+    @media (min-width: 992px) {
+      #inicio {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        padding: 5rem 6vw;
+        align-items: center;
+        min-height: 85vh;
+      }
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      color: var(--brown);
+      margin-bottom: 1.5rem;
+    }
+    .hero-text h1 span { color: var(--pink); }
+    .hero-text p { font-size: 1.1rem; color: var(--text-gray); margin-bottom: 2.5rem; max-width: 500px; }
+
+    .hero-btns { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 480px) { .hero-btns { flex-direction: row; } }
+
+    /* ─── BOTONES ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      padding: 1rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-pink { background: var(--pink); color: #fff; box-shadow: 0 10px 25px rgba(232,67,122,.3); }
+    .btn-outline { background: transparent; color: var(--pink); border: 2px solid var(--pink); }
+    .btn-wa { background: var(--wa-green); color: #fff; }
+
+    /* ─── TARJETA PROMOCIÓN ─── */
+    .hero-visual { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; }
+    
+    .img-wrapper {
+      width: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: -50px;
+      z-index: 1;
+    }
+    .img-wrapper img { width: 100%; height: 380px; object-fit: cover; }
+
+    .discount-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,.1);
+      width: 90%;
+      max-width: 380px;
+      z-index: 2;
+    }
+    .discount-card .label { font-size: 0.75rem; font-weight: 800; color: var(--pink); letter-spacing: 2px; }
+    .discount-card .price { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; color: var(--brown); line-height: 1; margin: 0.2rem 0; }
+    
+    .action-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 1.2rem;
+    }
+    .action-group > * { flex: 1; padding: 0.8rem 0.5rem; font-size: 0.8rem; border-radius: 15px; }
+
+    /* ─── SOBRE NOSOTROS ─── */
+    #sobre-nosotros {
+      padding: 5rem 1.5rem;
+      background: var(--white);
+    }
+    @media (min-width: 992px) {
+      .about-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: center;
+      }
+    }
+    .about-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+    .about-img img { width: 100%; height: auto; display: block; }
+    .about-text h2 { font-family: 'Playfair Display'; font-size: 2.2rem; margin-bottom: 1.5rem; }
+    .about-text p { margin-bottom: 1.2rem; color: var(--text-gray); }
+
+    /* ─── SERVICIOS ─── */
+    #servicios { padding: 5rem 1.5rem; background: var(--pink-pale); }
+    .section-title { text-align: center; margin-bottom: 3rem; }
+   .about-text h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 1.5rem; font-weight: 900; color: #3d1f14; }
+  .about-text p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.2rem; color: #5a4a42; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: 0.4s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    }
+    .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow); }
+    .service-img { height: 220px; overflow: hidden; }
+    .service-img img { width: 100%; height: 100%; object-fit: cover; }
+    .service-info { padding: 2rem; text-align: center; }
+    .service-info h3 { margin-bottom: 0.8rem; font-family: 'Playfair Display'; font-size: 1.6rem; }
+    .service-info p { font-size: 0.95rem; color: var(--text-gray); }
+
+    /* ─── GALERÍA ─── */
+    #galeria { padding: 5rem 1.5rem; background: var(--white); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media (min-width: 768px) { .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
+    .gallery-item {
+      aspect-ratio: 1/1;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+    .gallery-item:hover img { transform: scale(1.1); }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.8); z-index: 2000;
+      display: none; align-items: center; justify-content: center; padding: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--white); border-radius: var(--radius); padding: 3rem 2rem;
+      max-width: 450px; width: 100%; text-align: center; position: relative;
+    }
+    .modal-close { position: absolute; top: 1rem; right: 1.2rem; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #ccc; }
+
+    /* ─── ANIMACIÓN ─── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    footer {
+      background: var(--brown);
+      color: var(--white);
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+    .footer-links { margin-bottom: 2rem; }
+    .footer-links a { color: var(--pink-light); text-decoration: none; margin: 0 10px; font-weight: 700; font-size: 0.9rem; }
+    .footer-copy { opacity: 0.6; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; }
+    
+
+* {
+    font-family: 'Nunito', sans-serif !important;
+}
+
+/* REEMPLAZA EL BLOQUE ANTERIOR POR ESTE */
+h2, .section-title h2, .about-text h2 {
+    font-family: 'Nunito', sans-serif !important;
+    font-size: 3.5rem !important;   /* Aquí está el tamaño grande */
+    font-weight: 900 !important;   /* Aquí está el grosor máximo */
+    line-height: 1.1 !important;
+    margin-bottom: 2rem !important;
+    color: #3d1f14 !important;      
+    text-align: center;            /* Opcional: por si quieres que todos estén centrados */
+}
+/* --- ESTILO GLOBAL DE LETRA --- */
+* {
+    font-family: 'Nunito', sans-serif !important;
+}
+
+
+/* --- TÍTULOS GRANDES Y RESALTADOS --- */
+h2, .section-title h2, .about-text h2 {
+    font-size: 3.5rem !important;
+    font-weight: 900 !important;
+    line-height: 1.1 !important;
+    margin-bottom: 2rem !important;
+    color: #3d1f14 !important;
+    text-align: center;
+}
+
+/* AJUSTES PARA CELULARES */
+@media (max-width: 768px) {
+    h2, .section-title h2, .about-text h2 {
+        font-size: 2.2rem !important; /* El título baja de tamaño para que no choque con los bordes */
+        margin-bottom: 1.5rem !important;
+    }
+
+    section {
+        padding: 2rem 1.2rem !important; /* Menos espacio a los lados para aprovechar la pantalla */
+        margin: 15px 3% !important;   /* Secciones más pegaditas al borde */
+        border-radius: 25px !important; /* Curvas más sutiles en móvil */
+    }
+
+    body {
+        background-attachment: scroll !important; /* En algunos celulares el fondo fijo da problemas, mejor que ruede */
+    }
+}/* FUERZA A QUE TODAS LAS TARJETAS SEAN IGUALES */
+/* ARREGLO DE REJILLA PARA QUE SALGAN 3 EN FILA */
+.services-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important; /* Fuerza 3 columnas iguales */
+    gap: 20px !important; /* Espacio entre tarjetas */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.service-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Para que todas midan lo mismo de alto */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.service-card img {
+    width: 100%;
+    height: 200px !important; /* Altura fija para la imagen */
+    object-fit: cover !important; /* Para que la foto no se estire feo */
+}
+
+/* AJUSTE PARA CELULARES (RESPONSIVE) */
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: 1fr !important; /* En celular sí va una por una */
+    }
+
+}
+
+/* --- SECCIÓN SERVICIOS: 3 COLUMNAS Y TEXTO CENTRADO --- */
+.services-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important; /* Fuerza las 3 columnas */
+    gap: 20px !important;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.service-card {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-align: center !important; /* AQUÍ SE CENTRA EL TEXTO */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px); /* Efecto de levante al pasar el mouse */
+}
+
+.service-card img {
+    width: 100%;
+    height: 220px !important; /* Altura igual para todas las fotos */
+    object-fit: cover !important;
+}
+
+.service-info {
+    padding: 25px 15px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra el contenido horizontalmente */
+    justify-content: center;
+    flex-grow: 1;
+}
+
+.service-info h3 {
+    color: var(--brown);
+    font-size: 1.5rem;
+    margin-bottom: 12px !important;
+}
+
+.service-info p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.5;
+    margin: 0 auto !important;
+}
+
+/* Ajuste para que en celular se vea uno debajo de otro */
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+  </style>
+</head>
+<body>
+
+<!-- BOTÓN FLOTANTE (CON MENSAJE PERSONALIZADO) -->
+<div class="wa-float">
+  <a class="wa-btn" href="https://wa.me/51928988941?text=¡Hola!%20Quiero%20usar%20mi%20cupon%20de%2050%25%20que%20vi%20en%20la%20web" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 .057C5.496.057.252 5.3.252 11.804c0 2.08.543 4.033 1.49 5.73L.057 23.944l6.554-1.718a11.73 11.73 0 0 0 5.389 1.316C18.504 23.542 23.748 18.3 23.748 11.796 23.748 5.3 18.504.057 12 .057zm0 21.485a9.73 9.73 0 0 1-4.964-1.357l-.357-.21-3.687.967.986-3.601-.233-.369A9.722 9.722 0 0 1 2.252 11.804c0-5.374 4.374-9.748 9.748-9.748s9.748 4.374 9.748 9.748-4.374 9.738-9.748 9.738z"/></svg>
+  </a>
+</div>
+
+<!-- MODAL CON CUPÓN -->
+<div class="modal-overlay" id="discountModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div style="font-size:3.5rem;">🎉</div>
+    <h2 style="font-family: 'Playfair Display'; font-size: 3rem; color: var(--pink);">-50% OFF</h2>
+    <p style="margin: 1rem 0; font-weight: bold; color: var(--brown);">¡CUPÓN: BIENVENIDA50!</p>
+    <p style="margin-bottom: 2rem; font-size: 0.9rem;">Toma una captura de pantalla y preséntala al agendar tu cita por WhatsApp.</p>
+    <a href="https://wa.me/51931514272?text=¡Hola!%20Quiero%20usar%20mi%20cupon%20de%2050%25%20que%20vi%20en%20la%20web" class="btn btn-wa" style="width: 100%;">Enviar cupón por WhatsApp</a>
+  </div>
+</div>
+
+<nav>
+  <a class="nav-logo" href="#">
+ <img src="img\logow.png" alt="Logo Spa Canino" style="height: 50px;">
+</a>
+  <div class="nav-links">
+    <a href="#inicio" class="active">INICIO</a>
+    <a href="#sobre-nosotros">NOSOTROS</a>
+    <a href="#servicios">SERVICIOS</a>
+    <a href="#galeria">GALERÍA</a>
+    <a href="#contacto">CONTACTO</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-text reveal">
+    <p style="color: var(--pink); font-weight: 800; letter-spacing: 4px;">CALIDAD Y AMOR</p>
+    <h1>Tu mascota merece un día de <span>relax</span> absoluto</h1>
+    <p>Somos expertos en transformar el baño en una experiencia placentera. Cuidado premium para perros de todas las razas.</p>
+    <div class="hero-btns">
+        <a href="#servicios" class="btn btn-pink">Ver Servicios</a>
+        <a href="tel:+51931514272" class="btn btn-outline">Llamar Ahora</a>
+    </div>
+  </div>
+
+  <div class="hero-visual reveal">
+    <div class="img-wrapper">
+      <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80" alt="Perrito en el spa">
+    </div>
+    <div class="discount-card">
+      <div class="label">¡PROMO EXCLUSIVA!</div>
+      <div class="price">50%</div>
+      <p style="font-weight: 800; color: var(--text-gray);">En el primer Baño de tu peludo</p>
+      <div class="action-group">
+        <button onclick="openModal()" class="btn btn-pink">🎟️ Obtener Ticket</button>
+        <a href="https://wa.me/51928988941?text=¡Hola!%20Quiero%20usar%20mi%20cupon%20de%2050%25%20que%20vi%20en%20la%20web" class="btn btn-wa">
+            <svg style="width:16px; fill:white; margin-right:5px" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 .057C5.496.057.252 5.3.252 11.804c0 2.08.543 4.033 1.49 5.73L.057 23.944l6.554-1.718a11.73 11.73 0 0 0 5.389 1.316C18.504 23.542 23.748 18.3 23.748 11.796 23.748 5.3 18.504.057 12 .057zm0 21.485a9.73 9.73 0 0 1-4.964-1.357l-.357-.21-3.687.967.986-3.601-.233-.369A9.722 9.722 0 0 1 2.252 11.804c0-5.374 4.374-9.748 9.748-9.748s9.748 4.374 9.748 9.748-4.374 9.738-9.748 9.738z"/></svg>
+            WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE NOSOTROS -->
+<section id="sobre-nosotros">
+  <div class="about-container reveal">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?auto=format&fit=crop&w=600&q=80" alt="Nuestro equipo cuidando un perro">
+    </div>
+    <div class="about-text">
+      <p style="color: var(--pink); font-weight: 800; letter-spacing: 2px;">NUESTRA PASIÓN</p>
+      <h2>Expertos en mimos y estética canina</h2>
+      <p>En <strong>Spa Canino</strong>, entendemos que tu mascota no es solo un animal, es parte de tu familia. Por eso, nuestro equipo está conformado por profesionales apasionados que utilizan técnicas de manejo positivo para asegurar que tu peludo esté relajado en todo momento.</p>
+      <p>Contamos con instalaciones modernas y productos de primera línea, adaptados a cada tipo de piel y pelaje, garantizando resultados impecables y saludables.</p>
+      <ul style="list-style: none; margin-top: 1rem;">
+          <li style="margin-bottom: 8px;">✅ Atención 100% personalizada</li>
+          <li style="margin-bottom: 8px;">✅ Productos hipoalergénicos</li>
+          <li style="margin-bottom: 8px;">✅ Ambiente climatizado y seguro</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-title reveal">
+    <p>Nuestros servicios</p>
+    <h2>Servicios Premium</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="img-wrapper">
+  <img src="img\perrito.png" alt="Perrito en el spa">
+</div>
+      <div class="service-info">
+        <h3>Baño Relax</h3>
+        <p>Limpieza profunda con agua temperada, shampoo especial y masajes relajantes.</p>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-img"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=400&q=80" alt="Corte"></div>
+      <div class="service-info">
+        <h3>Corte de Estilo</h3>
+        <p>Cortes a tijera o máquina siguiendo la anatomía y el estándar de cada raza.</p>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-img"><img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=400&q=80" alt="Higiene"></div>
+      <div class="service-info">
+        <h3>Higiene Full</h3>
+        <p>Corte de uñas, limpieza de oídos y vaciado de glándulas para una salud total.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="section-title reveal">
+    <p>Mira nuestro trabajo</p>
+    <h2>Clientes Felices</h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=300&q=80" alt="Perro 1"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=300&q=80" alt="Perro 2"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=300&q=80" alt="Perro 3"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=300&q=80" alt="Perro 4"></div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="background-color: var(--pink-pale);">
+  <div class="reveal" style="max-width: 800px; margin: 0 auto; text-align: center;">
+    <h2>¡Dale un gusto a tu peludo!</h2>
+    <p style="margin: 1.5rem 0; color: var(--text-gray);">Atendemos con cita previa para garantizar la tranquilidad de cada mascota.</p>
+    <a href="https://wa.me/51928988941?text=¡Hola!%20Quiero%20usar%20mi%20cupon%20de%2050%25%20que%20vi%20en%20la%20web" class="btn btn-wa" style="padding: 1.2rem 3rem; font-size: 1.1rem;">Agendar por WhatsApp</a>
+    <div style="margin-top: 2rem; font-weight: 800;">📍 Ubícanos en la ciudad</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-links">
+    <a href="#inicio">Inicio</a>
+    <a href="#sobre-nosotros">Nosotros</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <p>© 2025 Spa Canino – Todos los derechos reservados.</p>
+  <p class="footer-copy">Desarrollado con amor por los animales.</p>
+</footer>
+
+<script>
+  // Animación al bajar (Scroll Reveal)
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Funciones para el Modal (Ventana Emergente)
+  const modal = document.getElementById('discountModal');
+  function openModal() { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeModal() { modal.classList.remove('open'); document.body.style.overflow = 'auto'; }
+
+  // Marcar links activos en la navegación según el scroll
+  window.addEventListener('scroll', () => {
+    let current = '';
+    document.querySelectorAll('section').forEach(s => {
+      if (pageYOffset >= s.offsetTop - 150) current = s.getAttribute('id');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href').includes(current)) link.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
